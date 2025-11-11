@@ -15,8 +15,16 @@ body {
 }
 
 #appLogo {
-  width: 150px;
-  height: auto;
+  align-self: flex-start;
+  margin-bottom: 10px; 
+  width: 120px;
+  height: 120px;
+}
+
+#fitLogo {
+  width: 250px;            /* adjust size as needed */
+  height: 250px;
+  margin-bottom: 10px;    /* space between icon and heading */
 }
 
 .App {
@@ -28,13 +36,16 @@ body {
 
 .appTitle h1 {
   color: #F54996ff;
-  font-size: 36px;
+  font-size: 50px;
   margin: 40px 0 40px 0;
 }
 
 .appTitle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative; 
   margin: 40px 0 40px 0;
-  text-align: center;
 }
 
 form {
