@@ -38,8 +38,8 @@ const Signup = ({ onSignup }) => {
       {error && <Alert variant="danger">{error}</Alert>}
 
       <Form onSubmit={handleSignup}>
-        <Form.Group controlId="formBasicEmail">
-          <Form.Label>Username</Form.Label>
+        <Form.Group controlId="formUsername">
+          <Form.Label style={{ color: "white" }}>Username</Form.Label>
           <Form.Control
             type="text"
             placeholder="Enter username"
@@ -47,11 +47,12 @@ const Signup = ({ onSignup }) => {
             value={formData.username}
             onChange={handleInputChange}
             required
+            className="transparent-input"
           />
         </Form.Group>
 
         <Form.Group controlId="formBasicPassword">
-          <Form.Label>Password</Form.Label>
+          <Form.Label style={{ color: "white" }}>Password</Form.Label>
           <Form.Control
             type="password"
             placeholder="Password"
@@ -59,6 +60,20 @@ const Signup = ({ onSignup }) => {
             value={formData.password}
             onChange={handleInputChange}
             required
+            className="transparent-input"
+          />
+        </Form.Group>
+
+         <Form.Group controlId="formBasicEmail">
+          <Form.Label style={{ color: "white" }}>Email</Form.Label>
+          <Form.Control
+            type="text"
+            placeholder="Email"
+            name="email"
+            value={formData.email}
+            onChange={handleInputChange}
+            required
+            className="transparent-input"
           />
         </Form.Group>
 

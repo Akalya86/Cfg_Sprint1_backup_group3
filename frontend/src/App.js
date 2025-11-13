@@ -10,7 +10,9 @@ import Footer from './components/footer';
 import Login from './components/login';
 import Signup from './components/signup';
 import Journal from './components/journal';
+import Navbar1 from './components/navbarheader';
 import logo from './img/CFG_logo.png'; // Update the path to your logo file
+import background from './img/background.png';
 import fitlogo from './img/heart_feel.png'; 
 
 function App() {
@@ -26,9 +28,23 @@ function App() {
     setIsLoggedIn(true);
     setCurrentUser(username);
   };
+  
+  const style = {
+    backgroundImage: `linear-gradient(rgba(44, 17, 17, 0.6), rgba(39, 27, 27, 0.6)), url(${background})`,
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+    backgroundRepeat: "no-repeat",
+    minHeight: '100vh',
+    textAlign: 'center', 
+    //paddingTop: '50px',
+    boxShadow: "0 4px 20px rgba(22, 19, 19, 0.6)",
+    // borderRadius: "10px",
+    // display: "flex",
+  };
+
 
   return (
-    <div className="App">
+    <div className="App" style={style}>
       <Router>
         <div className="appTitle">
           <img src={logo} alt="CFG Fitness App Logo" id="appLogo" />
