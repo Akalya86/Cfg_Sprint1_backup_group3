@@ -13,7 +13,7 @@ import Journal from './components/journal';
 import Navbar1 from './components/navbarheader';
 import logo from './img/CFG_logo.png'; // Update the path to your logo file
 import background from './img/background.png';
-import fitlogo from './img/heart_feel.png'; 
+import fitlogo from './img/nfg_fity.png'; 
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -30,7 +30,7 @@ function App() {
   };
   
   const style = {
-    backgroundImage: `linear-gradient(rgba(44, 17, 17, 0.6), rgba(39, 27, 27, 0.6)), url(${background})`,
+    backgroundImage: `linear-gradient(rgba(44, 17, 17, 0.8), rgba(39, 27, 27, 0.8)), url(${background})`,
     backgroundSize: 'cover',
     backgroundPosition: 'center',
     backgroundRepeat: "no-repeat",
