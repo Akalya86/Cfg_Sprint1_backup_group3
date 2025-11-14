@@ -13,6 +13,8 @@ import Journal from './components/journal';
 import Navbar1 from './components/navbarheader';
 import Quote from './components/quote';
 import logo from './img/CFG_logo.png'; // Update the path to your logo file
+import ForgotPassword from './components/ForgotPassword';
+import ResetPassword from './components/ResetPassword';
 import background from './img/background.png';
 import fitlogo from './img/nfg_fity.png'; 
 
@@ -71,6 +73,8 @@ function App() {
         <div className="componentContainer">
           <Routes>
             <Route path="/login" element={isLoggedIn ? <Navigate to="/" /> : <Login onLogin={handleLogin} />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/signup" element={isLoggedIn ? <Navigate to="/" /> : <Signup onSignup={(username) => {
               setIsLoggedIn(true);
               setCurrentUser(username);
