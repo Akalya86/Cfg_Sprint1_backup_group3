@@ -230,6 +230,28 @@ input#duration {
   border-color: #0a0a0a;
 }
 
+/* Login container: small and centered */
+.login-container {
+  max-width: 420px;
+  width: 92%;
+  padding: 28px;
+  background: rgba(255, 255, 255, 0.178);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  border-radius: 12px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@media (max-width: 480px) {
+  .login-container {
+    padding: 20px;
+    width: 94%;
+    border-radius: 8px;
+  }
+}
+
 .navbar1 {
   display: flex;
   justify-content: space-between;

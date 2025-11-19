@@ -70,7 +70,7 @@ function App() {
         {/* <div className="componentContainer"> */}
           <Routes>
             <Route path="/" element={isLoggedIn ? <Navigate to="/trackExercise" /> : <LandingPage />} />
-
+            <Route path="/landing" element={<LandingPage />} />
             <Route path="/login" element={isLoggedIn ? <Navigate to="/trackExercise" /> : <Login onLogin={handleLogin} />} />
             <Route path="/signup" element={isLoggedIn ? <Navigate to="/" /> : <Signup onSignup={(username) => {
               setIsLoggedIn(true);
@@ -80,7 +80,6 @@ function App() {
             <Route path="/statistics" element={isLoggedIn ? <Statistics currentUser={currentUser} /> : <Navigate to="/login" />} />
             <Route path="/journal" element={isLoggedIn ? <Journal currentUser={currentUser} /> : <Navigate to="/login" />} />
             {/* <Route path="/" element={isLoggedIn ? <Navigate to="/trackExercise" /> : <Navigate to="/login" />} /> */}
-            
           </Routes>
         {/* </div> */}
         <Footer />

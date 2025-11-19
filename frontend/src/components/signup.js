@@ -34,7 +34,7 @@ const Signup = ({ onSignup }) => {
 
 
   return (
-    <div>
+    <div className="login-container">
       {error && <Alert variant="danger">{error}</Alert>}
 
       <Form onSubmit={handleSignup}>
