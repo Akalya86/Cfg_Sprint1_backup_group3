@@ -59,8 +59,11 @@ const Login = ({ onLogin }) => {
       </Form>
 
       <p className="mt-3">
-        Don't have an account? <Link to="/signup">Sign up</Link><Link to="/landing" className="home-link">/Home</Link>
-      </p>
+    Don't have an account? <Link to="/signup">register</Link>
+</p>
+ <p className="mt-3">
+    Forgot Password? <Link to="/forgot-password">Forgot Password</Link>
+</p>
     </div>
   );
 };
