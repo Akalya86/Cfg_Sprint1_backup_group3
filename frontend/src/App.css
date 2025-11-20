@@ -11,7 +11,16 @@ body, html, div, h1, h2, h3, p, button {
 
 body {
   line-height: 1;
-  color: #6b4646; 
+  color: #6b4646;
+
+  background-image: url('./img/background.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  text-align: 'center';
+  box-shadow: "0 4px 20px rgba(22, 19, 19, 0.5)";
+
 }
 
 #appLogo {
@@ -49,71 +58,107 @@ body {
   padding: 0 20px;
   box-sizing: border-box;
   text-align: center;
+  /* max-width: 500px;  */
+  width: auto;
+  height: auto;
+  margin: auto;
+  padding: 20px;
 }
 
 .appTitle h1 {
-    /* Font and Size (Lighter Font Weight) */
-    font-size: 70px;
-    font-family: 'Roboto', 'Arial', sans-serif;
-    text-transform: uppercase;
-    font-weight: 600; /* Lighter weight to reduce 'fatness' */
-    margin: -40px 0 50px 0;
-    letter-spacing: 3px; /* Increased spacing for elegance */
-    text-align: center;
-    display: inline-block;
 
-    /* Color (Emerald Green Glow) */
-    background: linear-gradient(90deg, #00CC66, #39FF14, #00CC66); 
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+  /* font-size: 50px;
+  color: navy;
+  font-family: 'Times New Roman', Times, serif;
+  text-transform: uppercase;
+  font-weight: 800; */
+  /* transform: perspective(300px) rotateX(20deg);
+  /* text-shadow: 0 5px 10px rgba(0,0,0,0.5); */
+  /* font-weight: 'bold'; */
+  /* margin: -30px 0 40px 0; */
 
-    /* Stroke (Thinner for less bulk) */
-    -webkit-text-stroke: 0.5px rgba(0, 204, 102, 0.5); 
+/* 
+  background: linear-gradient(
+    90deg,
+    #ff0000,
+    #ff7b00,
+    #ffee00,
+    #00ff00,
+    #00ffee,
+    #006aff,
+    #b300ff,
+    #ff00c8
+  ); */
 
-    /* Shadow (Emerald Glow Effect) */
-    text-shadow:
-        0 0 4px #00CC66, /* Base Emerald glow */
-        0 0 12px #00CC66, /* Stronger glow */
-        0 0 20px rgba(0, 204, 102, 0.4); /* Wider halo */
+  /* -webkit-background-clip: text;
+  /* -webkit-text-fill-color: transparent; */
+  /* -webkit-text-stroke: 4px rgba(17, 4, 4, 0.4);
 
-    filter: none;
 
-    transition: transform 0.3s ease, text-shadow 0.3s ease;
+  text-shadow:
+    0 0 15px #ff0000,
+    0 0 25px #ff7b00,
+    0 0 30px #ffee00,
+    0 0 40px #00ff00,
+    0 0 50px #00ffee,
+    0 0 60px #006aff,
+    0 0 70px #b300ff,
+    0 0 80px #ff00c8,
+    3px 3px 8px rgba(0, 0, 0, 0.8); */ 
+
+    /* 4px 4px 8px rgba(0, 0, 0, 0.7);
+    letter-spacing: 3px; */
+
+  
 }
 
-.appTitle h1:hover {
-    transform: scale(1.05);
-    text-shadow:
-        0 0 8px #00CC66,
-        0 0 20px #00CC66,
-        0 0 35px #00CC66;
+.appTitl h1:hover {
+  transform: scale(1.12);     /* Pop-up effect */
+  text-shadow:
+    0 0 25px #ff0000,
+    0 0 40px #ff7b00,
+    0 0 55px #ffee00,
+    0 0 70px #00ff00,
+    0 0 80px #00ffee,
+    0 0 100px #006aff,
+    0 0 110px #b300ff,
+    0 0 130px #ff00c8;
 }
 
+  /* transform: perspective(300px) rotateX(0deg) scale(1.05);
+  text-shadow:
+    0 0 20px #ff0000,
+    0 0 30px #ff7b00,
+    0 0 40px #ffee00,
+    0 0 50px #00ff00,
+    0 0 60px #00ffee,
+    0 0 70px #006aff,
+    0 0 80px #b300ff,
+    0 0 90px #ff00c8,
+    5px 5px 15px rgba(0, 0, 0, 0.9); */
 
-
-
-.appTitle {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  position: relative; 
-  margin: 40px 0;
+.appTitl {
+  margin: 40px 0 40px 0;
+  text-align: center;
 }
 
 
 form {
   margin-bottom: 20px;
-  width: auto;
-  height: auto;
+  width: 40%;
+  height: 60;
   padding: auto;
-  text-align: center;
-  color: transparent;  
+  /* text-align: center; */
+  /* align-items: center; */
+  margin: auto;
+  align-content: center;
+  color: transparent;
 }
 
 
 button.navigationButton {
-  background-color: #F54996ff; 
-  color: white; 
+  background-color: #F54996ff;
+  color: white;
   border: none;
   padding: 10px 20px;
   font-size: 16px;
@@ -133,14 +178,13 @@ p.successMessage {
 }
 
 .componentContainer {
-  flex: 1;                        /* expands to fill space between header and footer */
-  display: flex;
-  flex-direction: column;
-  justify-content: center;        /* vertically center login form */
-  align-items: center;
-  width: 100%;
-  max-width: 500px;
-  margin: auto; 
+  padding: 30px;
+  background-color: transparent;
+  max-width: 30%;
+  max-height: 30%;
+  margin: auto;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  border-radius: 5px;
 }
 
 
@@ -150,8 +194,8 @@ p.successMessage {
 }
 
 .btn-primary:hover {
-  background-color: #f03087 !important; 
-  border-color: #F54996ff !important; 
+  background-color: #f03087 !important;
+  border-color: #F54996ff !important;
 }
 
 .btn-success {
@@ -160,13 +204,13 @@ p.successMessage {
 }
 
 .btn-success:hover {
-  background-color: #f03087 !important;  
-  border-color: #F54996ff !important; 
+  background-color: #f03087 !important;
+  border-color: #F54996ff !important;
 }
 
 input#duration {
-  width: 20%; 
-  margin: auto; 
+  width: 20%;
+  margin: auto;
 }
 
 .form-margin {
@@ -179,7 +223,7 @@ input#duration {
   padding: 10px;
   font-size: 16px;
   font-family: Arial, Helvetica, sans-serif;
-  color: black;
+  color: white;
   border-color: black;
   font-style: bold;
   position: fixed;
@@ -251,4 +295,36 @@ nav a:hover {
   border-radius: 25px;
   color: white;
   font-weight: 600;
+}
+
+.login-container {
+  width: 400px;
+  height: 500px;
+  margin: 80px auto;
+  padding: 30px;
+  align-content: centre;  
+  align-self: center;
+  align-items: center;
+  border-radius: 16px;
+  background: rgba(250, 250, 250, 0.15);
+ 
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  color: white;
+  /* text-align: center; */
+  /* display: flex; */
+    /* center horizontally */
+  /* align-items: center;    */
+  /* position: relative; */
+
+}
+
+.login-container h2 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  background: linear-gradient(90deg, #ff00c8, #00e0ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
