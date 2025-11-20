@@ -15,9 +15,9 @@ body {
 }
 
 #appLogo {
-  align-self: flex-end;
-  margin-bottom: 10px; 
-  width: 200px;
+  align-self: flex-start;
+  margin: 0 0 10px 450px; 
+  width: auto;
   height: 200px;
   filter: 
     brightness(0) invert(1)
@@ -27,10 +27,10 @@ body {
 }
 
 #fitLogo {
-  width: 450px;            /* adjust size as needed */
+  width: auto;            /* adjust size as needed */
   height: 500px;
-  margin-top: -10px;
-  margin-bottom: 2px;    /* space between icon and heading */
+  margin-top: -100px;
+  /*margin-bottom: 2px; */   /* space between icon and heading */
   background: transparent;
   border: none;
   filter: 
@@ -41,94 +41,65 @@ body {
 }
 
 .App {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* header + main + footer */
+  min-height: 100vh;               /* full viewport height */
+  width: 100%;
+  padding: 0 20px;
+  box-sizing: border-box;
   text-align: center;
-  /* max-width: 500px;  */
-  width: auto;      
-  height: auto;     
-  margin: auto;
-  padding: 20px;
 }
 
 .appTitle h1 {
-  
-  font-size: 50px;
-  color: navy;
-  font-family: 'Times New Roman', Times, serif;
-  text-transform: uppercase;
-  font-weight: 800;
-  transform: perspective(300px) rotateX(20deg);
-  /* text-shadow: 0 5px 10px rgba(0,0,0,0.5); */
-  font-weight: 'bold';
-  margin: -30px 0 40px 0;
-  
+    /* Font and Size (Lighter Font Weight) */
+    font-size: 70px;
+    font-family: 'Roboto', 'Arial', sans-serif;
+    text-transform: uppercase;
+    font-weight: 600; /* Lighter weight to reduce 'fatness' */
+    margin: -40px 0 50px 0;
+    letter-spacing: 3px; /* Increased spacing for elegance */
+    text-align: center;
+    display: inline-block;
 
-  background: linear-gradient(
-    90deg,
-    #ff0000,
-    #ff7b00,
-    #ffee00,
-    #00ff00,
-    #00ffee,
-    #006aff,
-    #b300ff,
-    #ff00c8
-  );
+    /* Color (Emerald Green Glow) */
+    background: linear-gradient(90deg, #00CC66, #39FF14, #00CC66); 
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 
-  -webkit-background-clip: text;
-  /* -webkit-text-fill-color: transparent; */
-  -webkit-text-stroke: 4px rgba(17, 4, 4, 0.4);
+    /* Stroke (Thinner for less bulk) */
+    -webkit-text-stroke: 0.5px rgba(0, 204, 102, 0.5); 
 
- 
-  text-shadow:
-    0 0 15px #ff0000,
-    0 0 25px #ff7b00,
-    0 0 30px #ffee00,
-    0 0 40px #00ff00,
-    0 0 50px #00ffee,
-    0 0 60px #006aff,
-    0 0 70px #b300ff,
-    0 0 80px #ff00c8,
-    3px 3px 8px rgba(0, 0, 0, 0.8);
-    
-    /* 4px 4px 8px rgba(0, 0, 0, 0.7);
-    letter-spacing: 3px; */
+    /* Shadow (Emerald Glow Effect) */
+    text-shadow:
+        0 0 4px #00CC66, /* Base Emerald glow */
+        0 0 12px #00CC66, /* Stronger glow */
+        0 0 20px rgba(0, 204, 102, 0.4); /* Wider halo */
 
-  transition: transform 0.3s ease, text-shadow 0.3s ease;
-  display: inline-block;
+    filter: none;
+
+    transition: transform 0.3s ease, text-shadow 0.3s ease;
 }
 
 .appTitle h1:hover {
-  transform: scale(1.12);     /* Pop-up effect */
-  text-shadow:
-    0 0 25px #ff0000,
-    0 0 40px #ff7b00,
-    0 0 55px #ffee00,
-    0 0 70px #00ff00,
-    0 0 80px #00ffee,
-    0 0 100px #006aff,
-    0 0 110px #b300ff,
-    0 0 130px #ff00c8;
+    transform: scale(1.05);
+    text-shadow:
+        0 0 8px #00CC66,
+        0 0 20px #00CC66,
+        0 0 35px #00CC66;
 }
 
-  /* transform: perspective(300px) rotateX(0deg) scale(1.05);
-  text-shadow:
-    0 0 20px #ff0000,
-    0 0 30px #ff7b00,
-    0 0 40px #ffee00,
-    0 0 50px #00ff00,
-    0 0 60px #00ffee,
-    0 0 70px #006aff,
-    0 0 80px #b300ff,
-    0 0 90px #ff00c8,
-    5px 5px 15px rgba(0, 0, 0, 0.9); */
+
+
 
 .appTitle {
   display: flex;
   flex-direction: column;
   align-items: center;
   position: relative; 
-  margin: 40px 0 40px 0;
+  margin: 40px 0;
 }
+
 
 form {
   margin-bottom: 20px;
@@ -162,14 +133,16 @@ p.successMessage {
 }
 
 .componentContainer {
-  padding: 30px;
-  background-color: transparent;
-  max-width: 30%;
-  max-height: 30%;
-  margin: auto;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-  border-radius: 5px; 
+  flex: 1;                        /* expands to fill space between header and footer */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;        /* vertically center login form */
+  align-items: center;
+  width: 100%;
+  max-width: 500px;
+  margin: auto; 
 }
+
 
 .btn-primary {
   background-color: #F54996 !important;
@@ -209,7 +182,7 @@ input#duration {
   color: black;
   border-color: black;
   font-style: bold;
-  position: relative;
+  position: fixed;
   bottom: 0;
   width: 100%;
 }

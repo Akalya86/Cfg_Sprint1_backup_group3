@@ -15,8 +15,8 @@ import Quote from './components/quote';
 import logo from './img/CFG_logo.png'; // Update the path to your logo file
 import ForgotPassword from './components/ForgotPassword';
 import ResetPassword from './components/ResetPassword';
-import background from './img/background.png';
-import fitlogo from './img/nfg_fity.png'; 
+import background from './img/background_new.png';
+import fitlogo from './img/healthy_heart.png'; 
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -33,11 +33,11 @@ function App() {
   };
   
   const style = {
-    backgroundImage: `linear-gradient(rgba(5, 5, 5, 0), rgba(219, 211, 211, 0.9)), url(${background})`,
+    backgroundImage: `linear-gradient(rgba(30, 30, 60, 0.8), rgba(40, 40, 80, 0.8)), url(${background})`,
     backgroundSize: 'cover',
     backgroundPosition: 'center',
     backgroundRepeat: "no-repeat",
-    minHeight: '100vh',
+    height: '100vh',
     textAlign: 'center', 
     //paddingTop: '50px',
     boxShadow: "0 4px 20px rgba(22, 19, 19, 0.5)",
@@ -48,26 +48,12 @@ function App() {
 
   return (
     <div className="App" style={style}>
-      <Router>
-
-        <div className="navbar-header"> 
-          <Navbar1 />
-        </div>
-
-        
-
-
+      <Router>  
         <div className="appTitle">
-          {/* <img src={logo} alt="CFG Fitness App Logo" id="appLogo" /> */}
+        <img src={logo} alt="CFG Fitness App Logo" id="appLogo" />
+        <h1>NatWest Group3 MLA Fitness App</h1>
+        <img src={fitlogo} alt="Healthy icon Logo" id="fitLogo" />
         </div>
-
-        <div className="quote-section"> 
-          <Quote />
-          <img src={fitlogo} alt="Healthy icon Logo" id="fitLogo" />
-          <h1>NatWest Group3 MLA Fitness App</h1>
-        </div>
-
-
         {isLoggedIn && <NavbarComponent onLogout={handleLogout} />}
 
         <div className="componentContainer">
@@ -85,6 +71,7 @@ function App() {
             <Route path="/" element={isLoggedIn ? <Navigate to="/trackExercise" /> : <Navigate to="/login" />} />
           </Routes>
         </div>
+
         <Footer />
       </Router>
     </div>
