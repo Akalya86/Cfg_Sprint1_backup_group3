@@ -16,8 +16,7 @@ import LandingPage from './components/landingPage';
 import logo from './img/CFG_logo.png'; // Update the path to your logo file
 import ForgotPassword from './components/ForgotPassword';
 import ResetPassword from './components/ResetPassword';
-import background from './img/background_new.png';
-import fitlogo from './img/healthy_heart.png'; 
+import background from './img/background.png'; 
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);

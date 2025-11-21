@@ -88,6 +88,8 @@ BACKGROUND ZOOM-IN EFFECT
 }
 
 
+
+
 /* FEATURES SECTION */
 .features {
   margin: 120px 0;
@@ -123,4 +125,41 @@ BACKGROUND ZOOM-IN EFFECT
   transform: scale(1.08) translateY(-5px);
   background: rgba(255,255,255,0.2);
   box-shadow: 0 0 15px rgba(255,255,255,0.4);
+}
+
+.logo-row {
+  position: relative;
+  width: 100%;
+  height: 160px; 
+}
+
+#appLogo {
+  position: absolute;
+  right: 5%;
+  /*align-self: flex-end;*/
+  margin: auto; 
+  width: auto;
+  height: 100px;
+  filter: 
+    brightness(0) invert(1)
+    drop-shadow(0 0 10px rgba(0,255,255,0.6))
+    drop-shadow(0 6px 8px rgba(0,0,0,0.6))
+    contrast(1.15) brightness(1.05);
+}
+
+#fitLogo {
+  position: absolute;
+  width: auto;            /* adjust size as needed */
+  height: 250px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: -100px;
+  /*margin-bottom: 2px; */   /* space between icon and heading */
+  background: transparent;
+  border: none;
+  filter: 
+    drop-shadow(-4px -4px 6px rgba(255, 255, 255, 0.25))
+    drop-shadow(0 10px 14px rgba(0, 0, 0, 0.55))
+    drop-shadow(0 0 4px rgba(0, 0, 0, 0.3))
+    contrast(1.15) brightness(1.05);
 }
