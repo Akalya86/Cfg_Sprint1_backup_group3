@@ -150,10 +150,10 @@ BACKGROUND ZOOM-IN EFFECT
 #fitLogo {
   position: absolute;
   width: auto;            /* adjust size as needed */
-  height: 250px;
+  height: 240px;
   left: 50%;
   transform: translateX(-50%);
-  margin-top: -100px;
+  margin-top: -25px;
   /*margin-bottom: 2px; */   /* space between icon and heading */
   background: transparent;
   border: none;

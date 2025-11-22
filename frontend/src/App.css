@@ -23,17 +23,7 @@ body {
 
 }
 
-#appLogo {
-  align-self: flex-start;
-  margin: 0 0 10px 450px; 
-  width: auto;
-  height: 200px;
-  filter: 
-    brightness(0) invert(1)
-    drop-shadow(0 0 10px rgba(0,255,255,0.6))
-    drop-shadow(0 6px 8px rgba(0,0,0,0.6))
-    contrast(1.15) brightness(1.05);
-}
+
 
 #fitLogo {
   width: auto;            /* adjust size as needed */
@@ -232,7 +222,7 @@ input#duration {
 }
 
 .navbar {
-  background-color: #F54996;
+  background-color: #1A3E5C !important;;
 }
 
 .navbar-nav {
@@ -327,4 +317,27 @@ nav a:hover {
   background: linear-gradient(90deg, #ff00c8, #00e0ff);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+.g3-nav-logo {
+    width: 100px; /* ⬅️ ADJUST THIS VALUE (e.g., from 50px down to 40px) */
+    height: 100px; /* Keeps the logo proportional */
+    margin-left: 57px; 
+    filter: 
+      drop-shadow(-4px -4px 6px rgba(255, 255, 255, 0.25))
+      drop-shadow(0 10px 14px rgba(0, 0, 0, 0.55))
+      drop-shadow(0 0 4px rgba(0, 0, 0, 0.3))
+      contrast(1.15) brightness(1.05);
+}
+
+.cfg-nav-logo {
+  align-self: flex-start;
+  margin: 0 0 10px 450px; 
+  width: auto;
+  height: 100px;
+  filter: 
+    brightness(0) invert(1)
+    drop-shadow(0 0 10px rgba(0,255,255,0.6))
+    drop-shadow(0 6px 8px rgba(0,0,0,0.6))
+    contrast(1.15) brightness(1.05);
 }

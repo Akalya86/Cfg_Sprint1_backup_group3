@@ -2,7 +2,7 @@ import React from "react";
 import Navbar1 from "./navbarheader";
 import Quote from "./quote";
 import "./landingPage.css";
-import fitlogo from '../img/fitness_logo.png'; 
+import fitlogo from '../img/fitness_nav.png'; 
 import logo from '../img/CFG_logo.png'; 
 
 export default function LandingPage() {
@@ -15,7 +15,6 @@ export default function LandingPage() {
       <div className="appTitle fade-in">
         <div className="logo-row">
           <img src={fitlogo} alt="Healthy icon Logo" id="fitLogo" />
-          <img src={logo} alt="CFG Fitness App Logo" id="appLogo" />
         </div>
         <h1>MLA FITNESS & WELLNESS</h1>
       </div>
