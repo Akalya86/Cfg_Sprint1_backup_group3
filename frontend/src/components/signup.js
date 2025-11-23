@@ -79,8 +79,8 @@ const Signup = ({ onSignup }) => {
         <Form.Control
           type="text"
           placeholder="Enter first name"
-          name="firstName"
-          value={formData.firstName}
+          name="firstname"
+          value={formData.firstname}
           onChange={handleInputChange}
           required
         />
@@ -91,8 +91,8 @@ const Signup = ({ onSignup }) => {
         <Form.Control
           type="text"
           placeholder="Enter last name"
-          name="lastName"
-          value={formData.lastName}
+          name="lastname"
+          value={formData.lastname}
           onChange={handleInputChange}
           required
         />
