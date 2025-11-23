@@ -76,6 +76,8 @@ function App() {
 
 
             <Route path="/login" element={isLoggedIn ? <Navigate to="/trackExercisenew" /> : <Login onLogin={handleLogin} />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/signup" element={isLoggedIn ? <Navigate to="/" /> : <Signup onSignup={(username) => {
               setIsLoggedIn(true);
               setCurrentUser(username);

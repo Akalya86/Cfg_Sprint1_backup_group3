@@ -13,6 +13,11 @@ import com.authservice.auth.model.ForgotPasswordRequest;
 import java.util.UUID;
 import org.springframework.mail.SimpleMailMessage;
 import com.authservice.auth.model.ResetPasswordRequest;
+import org.springframework.mail.javamail.MimeMessageHelper;
+import org.springframework.mail.javamail.JavaMailSender;
+import javax.mail.internet.MimeMessage;
+import javax.mail.MessagingException;
+import javax.mail.internet.InternetAddress;
 
 @RestController
 @CrossOrigin(origins = "*", allowedHeaders = "*")
@@ -74,7 +79,6 @@ public class AuthController {
 
     @PostMapping("/forgot-password")
     public ResponseEntity<?> forgotPassword(@RequestBody ForgotPasswordRequest request) {
-        System.out.println("Received forgot password request for: " + request.getEmail());
         Optional<User> optionalUser = userRepository.findByEmail(request.getEmail());
         if (!optionalUser.isPresent()) {
             return ResponseEntity.badRequest().body("No user found with that email");
@@ -87,14 +91,36 @@ public class AuthController {
         userRepository.save(user);
 
         // Send email with reset link
-        String resetLink = "https://localhost/reset-password?token=" + token;
+        String resetLink = "http://localhost/reset-password?token=" + token;
 
-        SimpleMailMessage message = new SimpleMailMessage();
-        message.setTo(user.getEmail());
-        message.setSubject("Password Reset Request");
-        message.setText("Click the link to reset your password: " + resetLink);
-        mailSender.send(message);
+        // SimpleMailMessage message = new SimpleMailMessage();
+        // message.setTo(user.getEmail());
+        // message.setSubject("Password Reset Request");
+        // message.setText("Click the link to reset your password: <a>" + resetLink + "</a>");
+        // mailSender.send(message);
+    try{
+        MimeMessage mimeMessage = mailSender.createMimeMessage();
+        MimeMessageHelper helper = new MimeMessageHelper(mimeMessage, true);
 
+        try {
+            helper.setFrom(new InternetAddress("mlafitnessandwellness@gmail.com", "Group 3 MLA Fitness and Wellness"));
+        } catch (java.io.UnsupportedEncodingException e) {
+            helper.setFrom("mlafitnessandwellness@gmail.com");
+        }
+
+        helper.setTo(user.getEmail());
+        helper.setSubject("Password Reset Request");
+
+        String htmlMsg = "<p>Click the link below to reset your password:</p>"
+        + "<a href=\"" + resetLink + "\">Reset Password</a>";
+
+        helper.setText(htmlMsg, true); // true = enable HTML
+
+        mailSender.send(mimeMessage);
+    } catch (MessagingException e) {
+        e.printStackTrace();
+        throw new RuntimeException("Failed to send email", e);
+    }
         return ResponseEntity.ok("Password reset link sent to your email");
     }
 
@@ -105,7 +131,13 @@ public class AuthController {
             return ResponseEntity.badRequest().body("Invalid or expired token");
         }
 
+        // ✅ Validation: password must be at least 6 digits
+        if (!request.getNewPassword().matches("\\d{6,}")) {
+            return ResponseEntity.badRequest().body("Password must be at least 6 digits.");
+        }
+
         User user = userOpt.get();
+        
         user.setPassword(passwordEncoder.encode(request.getNewPassword()));
         user.setResetToken(null); // Invalidate token
         userRepository.save(user);
