@@ -94,10 +94,17 @@ public class User {
          this.gender = gender;
     }
 
+
+    public String getResetToken() { return resetToken; }
     public void setResetToken(String token) { this.resetToken = token; }
+
+    public LocalDateTime getResetTokenExpiry() { return resetTokenExpiry; }
     public void setResetTokenExpiry(LocalDateTime expiry) { this.resetTokenExpiry = expiry; }
+}
+
+
 
     
-}
+
 
 
