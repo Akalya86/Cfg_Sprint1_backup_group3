@@ -289,7 +289,7 @@ nav a:hover {
 
   .login-container1 {
   width: 800px;
-  height: 800px;
+  height: 900px;
   margin: 80px auto;
   padding: 30px;
   align-content: centre;  
@@ -329,4 +329,38 @@ nav a:hover {
 
 .login-container1 .form-group {
   margin-bottom: 20px;   /* adds space between fields */
+}
+
+.title-row {
+  position: relative;
+  display: flex;
+  justify-content: center;   /* centers the title */
+  align-items: center;
+  padding: 10px 20px;
+}
+
+.signup-title {
+  flex-grow: 1;
+  text-align: center;
+  margin: 0;
+}
+
+.home-link {
+ 
+   position: absolute;
+  right: 125px;      /* Pushes home icon to the far right */
+  cursor: pointer;
+  font-size: 25px;
+  color: salmon;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  
+  
+  
+}
+
+.home-link:hover {
+  color: #00b8e6;
+  transform: scale(1.05);
 }
