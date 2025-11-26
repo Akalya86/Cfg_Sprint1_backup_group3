@@ -142,7 +142,7 @@ form {
   /* align-items: center; */
   margin: auto;
   align-content: center;
-  color: white;
+  color: transparent;
 }
 
 
@@ -242,10 +242,10 @@ input#duration {
 }
 
 .transparent-input {
-  background-color: transparent !important;
+  background-color: whitesmoke !important;
   border: 1px solid #ccc !important;
   border-radius: 8px;
-  color: #fff !important;
+  color: black !important;
   transition: box-shadow 0.3s ease;
 }
 
