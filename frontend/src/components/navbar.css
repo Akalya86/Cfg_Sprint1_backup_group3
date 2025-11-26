@@ -3,7 +3,7 @@
 .minimal-header {
     /* Use a color that integrates better with the new dark background, 
        or keep the dark blue if you want a subtle band at the top */
-    background-color: cadetblue;
+    background-color: rgb(97, 97, 150)
     box-shadow: none !important; /* Remove heavy shadow */
     padding: 10px 50px; /* Padding on the sides */
     /* Ensure height is determined by content */
