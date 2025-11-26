@@ -1,25 +1,33 @@
 .quote1 {
   text-align: center;
-  color: #fff;
+  color: #fff; /* fallback color */
   padding-top: 150px;
   position: relative;
   z-index: 1;
 }
 
 .quote1 h1 {
-  font-size: 3rem;
-  font-weight: 700;
+  font-size: 40px;  /* bigger */
+  font-weight: 800; /* bold */
   margin-bottom: 20px;
-  background: linear-gradient(90deg, #00e0ff, #ff6b6b);
+
+  /* Cream Gradient */
+  background: linear-gradient(90deg, #FFF8DC, #FAF0E6);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+
+  /* Shadow + subtle glow */
+  text-shadow: 
+    1px 1px 3px rgba(0,0,0,0.25),
+    0 0 8px rgba(255,255,255,0.15);
 }
 
 .quote1 p {
   max-width: 600px;
   margin: 0 auto 30px;
   line-height: 1.6;
-  color: #ddd;
+  color: #FFF8DC;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
 }
 
 /* .btn-primary, .btn-secondary {
