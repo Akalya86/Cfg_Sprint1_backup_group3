@@ -14,9 +14,9 @@ import LandingPage from './components/landingPage';
 // import Navbar1 from './components/navbarheader';
 // import Quote from './components/quote';
 import logo from './img/CFG_logo.png'; // Update the path to your logo file
-import background from './img/background.png';
 import ForgotPassword from './components/ForgotPassword';
 import ResetPassword from './components/ResetPassword';
+import background from './img/background.png'; 
 import TrackExerciseNew from './components/trackExerciseNew';
 
 function App() {
@@ -74,6 +74,7 @@ function App() {
           <Routes>
             <Route path="/" element={isLoggedIn ? <Navigate to="/trackExercisenew" /> : <LandingPage />} />
 
+
             <Route path="/login" element={isLoggedIn ? <Navigate to="/trackExercisenew" /> : <Login onLogin={handleLogin} />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/reset-password" element={<ResetPassword />} />
@@ -81,9 +82,11 @@ function App() {
               setIsLoggedIn(true);
               setCurrentUser(username);
             }} />} />
-           <Route path="/trackExercisenew" element={isLoggedIn ? <TrackExerciseNew currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/" />} />
-            <Route path="/statistics" element={isLoggedIn ? <Statistics currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/" />} />
-            <Route path="/journal" element={isLoggedIn ? <Journal currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/" />} />
+        
+            <Route path="/trackExercisenew" element={isLoggedIn ? <TrackExerciseNew currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/login" />} />
+            <Route path="/statistics" element={isLoggedIn ? <Statistics currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/login" />} />
+            <Route path="/journal" element={isLoggedIn ? <Journal currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/login" />} />
+            {/* <Route path="/" element={isLoggedIn ? <Navigate to="/trackExercise" /> : <Navigate to="/login" />} /> */}
           </Routes>
         {/* </div> */}
         <Footer />

@@ -3,6 +3,9 @@ import { Button, Form, Alert } from 'react-bootstrap';
 import axios from 'axios';
 import { Link, useNavigate } from 'react-router-dom';
 
+
+
+
 const Signup = ({ onSignup }) => {
   const navigate = useNavigate();  
   const [formData, setFormData] = useState({ title: '', firstname: '' , lastname: '' ,gender: '' ,username: '', password: '' , email: '' });
@@ -50,8 +53,8 @@ const Signup = ({ onSignup }) => {
 
 
   return (
-   
-       <><div className="home-link" onClick={() => navigate('/')}>
+
+    <><div className="home-link" onClick={() => navigate('/')}>
       🏠 <span>Return Home</span>
     </div>
     
@@ -72,7 +75,7 @@ const Signup = ({ onSignup }) => {
 
         {error && <Alert variant="danger">{error}</Alert>}
 
-        <Form onSubmit={handleSignup} style = {{ width: '60%', margin: '0 auto' }}>
+        <Form onSubmit={handleSignup}>
           <Form.Group controlId="formBasicTitle" style={{ marginBottom: "22px" }}>
             <Form.Label>Title</Form.Label>
             <Form.Control
@@ -81,7 +84,6 @@ const Signup = ({ onSignup }) => {
               value={formData.title}
               onChange={handleInputChange}
               required
-              
             >
               <option value=""> Select Title </option>
               <option value="Mr">Mr.</option>

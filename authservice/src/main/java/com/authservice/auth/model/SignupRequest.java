@@ -8,10 +8,10 @@ public class SignupRequest {
     private String title;
 
     @NotBlank
-    private String firstname;
+    private String firstName;
 
     @NotBlank
-    private String lastname;
+    private String lastName;
 
     @NotBlank
     private String gender;

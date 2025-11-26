@@ -11,7 +11,12 @@ on:
     types:
       - closed
     branches:
-      - main
+      - Feature_Akalya
+    paths:
+      - 'frontend/**'
+      - 'activity-tracking/**'
+      - 'authservice/**'
+      - 'analytics/**'
 
 jobs:
   build:

@@ -23,19 +23,14 @@ body {
 
 }
 
-/* #appLogo {
-  width: 150px;
-  height: 300px;
-  margin-top: '160px';
-  color: rgb(233, 231, 229);
-} */
+
 
 #fitLogo {
   width: auto;            /* adjust size as needed */
-  height: 300px;
+  height: 500px;
   margin-top: -100px;
   /*margin-bottom: 2px; */   /* space between icon and heading */
-  /* background: transparent; */
+  background: transparent;
   border: none;
   filter: 
     drop-shadow(-4px -4px 6px rgba(255, 255, 255, 0.25))
@@ -45,6 +40,13 @@ body {
 }
 
 .App {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* header + main + footer */
+  min-height: 100vh;               /* full viewport height */
+  width: 100%;
+  padding: 0 20px;
+  box-sizing: border-box;
   text-align: center;
   /* max-width: 500px;  */
   width: auto;
@@ -130,6 +132,7 @@ body {
   text-align: center;
 }
 
+
 form {
   margin-bottom: 20px;
   width: 40%;
@@ -174,6 +177,7 @@ p.successMessage {
   border-radius: 5px;
 }
 
+
 .btn-primary {
   background-color: #F54996 !important;
   border-color: #F54996ff !important;
@@ -206,19 +210,23 @@ input#duration {
 
 .footer {
   text-align: center;
-  padding: 10px;
+  padding: 12px;
   font-size: 16px;
   font-family: Arial, Helvetica, sans-serif;
   color: white;
   border-color: black;
   font-style: bold;
-  position: relative;
+  position: fixed;
   bottom: 0;
+  left: 0;
   width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
 }
 
 .navbar {
-  background-color: cadetblue;
+  background-color: #1A3E5C !important;;
 }
 
 .navbar-nav {
@@ -244,6 +252,28 @@ input#duration {
 .transparent-input:focus {
   box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
   border-color: #0a0a0a;
+}
+
+/* Login container: small and centered */
+.login-container {
+  max-width: 420px;
+  width: 92%;
+  padding: 28px;
+  background: rgba(255, 255, 255, 0.178);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  border-radius: 12px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@media (max-width: 480px) {
+  .login-container {
+    padding: 20px;
+    width: 94%;
+    border-radius: 8px;
+  }
 }
 
 .navbar1 {
@@ -303,7 +333,7 @@ nav a:hover {
 
   .login-container1 {
   width: 800px;
-  height: 1000px;
+  height: 900px;
   margin: 80px auto;
   padding: 30px;
   align-content: centre;  
@@ -379,9 +409,10 @@ nav a:hover {
   transform: scale(1.05);
 }
 
+
 .g3-nav-logo {
-    width: 60px; /* ⬅️ ADJUST THIS VALUE (e.g., from 50px down to 40px) */
-    height: 60px; /* Keeps the logo proportional */
+    width: 100px; /* ⬅️ ADJUST THIS VALUE (e.g., from 50px down to 40px) */
+    height: 100px; /* Keeps the logo proportional */
     margin-left: 57px; 
     filter: 
       drop-shadow(-4px -4px 6px rgba(255, 255, 255, 0.25))
@@ -400,51 +431,4 @@ nav a:hover {
     drop-shadow(0 0 10px rgba(0,255,255,0.6))
     drop-shadow(0 6px 8px rgba(0,0,0,0.6))
     contrast(1.15) brightness(1.05);
-}
-
-
-.login-container1 input,
-.login-container1 select,
-.login-container1 textarea {
-  background-color: white !important;
-  color: black !important;
-  border: 1px solid #ccc !important;
-  border-radius: 8px;
-  padding: 12px 14px;
-  font-size: 16px;
-}
-
-
-.login-container1 input::placeholder,
-.login-container1 select::placeholder {
-  color: #555 !important;
-}
-
-
-.login-container1 label {
-  color: white !important;
-  font-weight: 600;
-} 
-
- .login-container input,
-.login-container select,
-.login-container textarea {
-  background-color: white !important;
-  color: black !important;
-  border: 1px solid #ccc !important;
-  border-radius: 8px;
-  padding: 12px 14px;
-  font-size: 16px;
-}
-
-
-.login-container input::placeholder,
-.login-container select::placeholder {
-  color: #555 !important;
-}
-
-
-.login-container label {
-  color: white !important;
-  font-weight: 600;
 }

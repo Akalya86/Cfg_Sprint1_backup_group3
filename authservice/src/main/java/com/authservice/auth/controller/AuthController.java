@@ -79,7 +79,6 @@ public class AuthController {
 
     @PostMapping("/forgot-password")
     public ResponseEntity<?> forgotPassword(@RequestBody ForgotPasswordRequest request) {
-        System.out.println("Received forgot password request for: " + request.getEmail());
         Optional<User> optionalUser = userRepository.findByEmail(request.getEmail());
         if (!optionalUser.isPresent()) {
             return ResponseEntity.badRequest().body("No user found with that email");
@@ -106,7 +105,7 @@ public class AuthController {
         try {
             helper.setFrom(new InternetAddress("mlafitnessandwellness@gmail.com", "Group 3 MLA Fitness and Wellness"));
         } catch (java.io.UnsupportedEncodingException e) {
-            helper.setFrom("monitiwari86@gmail.com");
+            helper.setFrom("mlafitnessandwellness@gmail.com");
         }
 
         helper.setTo(user.getEmail());
@@ -138,6 +137,7 @@ public class AuthController {
         }
 
         User user = userOpt.get();
+        
         user.setPassword(passwordEncoder.encode(request.getNewPassword()));
         user.setResetToken(null); // Invalidate token
         userRepository.save(user);

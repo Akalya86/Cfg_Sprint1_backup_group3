@@ -4,6 +4,7 @@ import axios from 'axios';
 import { Link, useNavigate } from 'react-router-dom';
 
 
+
 const Login = ({ onLogin }) => {
   const navigate = useNavigate(); 
   const [username, setUsername] = useState('');
@@ -36,15 +37,24 @@ const Login = ({ onLogin }) => {
  };
 
 
-  return (
+return (
 
-     <><div className="home-link" onClick={() => navigate('/')}>
+      <><div className="home-link" onClick={() => navigate('/')}>
       🏠 <span>Return Home</span>
     </div>
+    
+      <div className="login-container">
 
-    <div className="login-container">
 
-        <h2 className="signup-title">Welcome Back</h2>
+
+
+
+          <h2 className="signup-title">Welcome Back</h2>
+           {/* <div className="home-link" onClick={() => navigate('/')}>
+     🏠 <span>Return Home</span>
+     </div>  */}
+        
+
 
       {error && <Alert variant="danger">{error}</Alert>}
 
@@ -78,13 +88,12 @@ const Login = ({ onLogin }) => {
 
        <p style={{ marginTop: "25px" , color:'white'  }}>
     Don't have an account? <Link to="/signup">Sign up</Link>
-</p>
- <p style={{ marginTop: "25px" , color:'white' }}>
+      </p>
+    <p style={{ marginTop: "25px" , color:'white' }}>
     Forgot Password? <Link to="/forgot-password">Forgot Password</Link>
-</p>
+    </p>
     </div>
-       </>
-  );
+     </>);
 };
 
 export default Login;
