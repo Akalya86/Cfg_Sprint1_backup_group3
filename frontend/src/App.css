@@ -210,7 +210,7 @@ input#duration {
 
 .footer {
   text-align: center;
-  padding: 10px;
+  padding: 12px;
   font-size: 16px;
   font-family: Arial, Helvetica, sans-serif;
   color: white;
@@ -218,7 +218,11 @@ input#duration {
   font-style: bold;
   position: fixed;
   bottom: 0;
+  left: 0;
   width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
 }
 
 .navbar {
@@ -248,6 +252,28 @@ input#duration {
 .transparent-input:focus {
   box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
   border-color: #0a0a0a;
+}
+
+/* Login container: small and centered */
+.login-container {
+  max-width: 420px;
+  width: 92%;
+  padding: 28px;
+  background: rgba(255, 255, 255, 0.178);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  border-radius: 12px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@media (max-width: 480px) {
+  .login-container {
+    padding: 20px;
+    width: 94%;
+    border-radius: 8px;
+  }
 }
 
 .navbar1 {
