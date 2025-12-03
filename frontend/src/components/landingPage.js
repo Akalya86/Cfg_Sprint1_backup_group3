@@ -16,7 +16,7 @@ export default function LandingPage() {
         <div className="logo-row">
           <img src={fitlogo} alt="Healthy icon Logo" id="fitLogo" />
         </div>
-        <h1>MLA FITNESS & WELLNESS</h1>
+        <h1>MLA FITNESS & WELLNESS APP</h1>
       </div>
 
       {/* Animated Quote Section */}
@@ -173,3 +173,4 @@ export default function LandingPage() {
     </div>
   );
 }
+
